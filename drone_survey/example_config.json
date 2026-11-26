@@ -1,0 +1,29 @@
+{
+  "db": "drone_survey_data/drone_survey.db",
+  "max_attempts": 5,
+  "gap_minutes": 30,
+  "settle_seconds": 120,
+  "antonie": {
+    "client": "fake",
+    "fake_state": "drone_survey_data/fake_antonie.json",
+    "fake_options": {
+      "job_number": ["26137", "26138", "26201"],
+      "parent_line": ["A12", "B14", "B23"],
+      "crop_type": ["Carrot", "Beet"],
+      "models": ["Crop model"]
+    },
+    "region": "NZ",
+    "auto_model_on_complete": true,
+
+    "_http_example": {
+      "client": "http",
+      "base_url": "https://antonie.example/",
+      "token_env": "ANTONIE_TOKEN",
+      "auto_model_on_complete": true,
+      "endpoints": {
+        "create_upload": "POST /api/uploads",
+        "attach_image": "POST /api/uploads/{upload_id}/images"
+      }
+    }
+  }
+}
